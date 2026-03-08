@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Para Dayana 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;1,500&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sakura-pink: #ffdae0;
+      --deep-pink: #f48fb1;
+      --soft-white: #fff5f7;
+      --petal-color: #ffb7c5;
+      --text-color: #5d4037;
+      --signature-color: #ad1457;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #fff5f7 0%, #ffdae0 100%);
+      color: var(--text-color);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* Animación de pétalos */
+    .petal {
+      position: absolute;
+      background-color: var(--petal-color);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.7;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.8; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+      width: 90%;
+      max-width: 550px;
+      animation: softFade 1.5s ease;
+    }
+    .active { display: flex; }
+
+    @keyframes softFade {
+      from { opacity: 0; filter: blur(5px); }
+      to { opacity: 1; filter: blur(0); }
+    }
+
+    /* Teclado Estético */
+    .input-display {
+      font-size: 32px;
+      margin-bottom: 20px;
+      letter-spacing: 15px;
+      color: var(--deep-pink);
+      font-weight: bold;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 75px);
+      gap: 15px;
+    }
+    .key {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid var(--sakura-pink);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      width: 75px;
+      height: 75px;
+      font-size: 22px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      color: #880e4f;
+    }
+    .key:hover {
+      background: var(--deep-pink);
+      color: white;
+      transform: translateY(-5px);
+    }
+
+    /* Contenedor de la Carta */
+    .notepad {
+      background: rgba(255, 255, 255, 0.94);
+      padding: 40px;
+      border-radius: 40px 10px 40px 10px;
+      border: 3px solid var(--sakura-pink);
+      box-shadow: 0 20px 50px rgba(255, 183, 197, 0.4);
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .notepad h3 {
+      font-size: 0.85rem;
+      color: var(--deep-pink);
+      letter-spacing: 2px;
+      margin-bottom: 5px;
+    }
+    .notepad h4 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      margin: 0 0 25px 0;
+      color: var(--signature-color);
+    }
+    .letter-body {
+      line-height: 1.8;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--text-color);
+      text-align: left;
+    }
+    .letter-body p { margin-bottom: 20px; }
+
+    /* Imagen */
+    .letter-image {
+      display: block;
+      margin: 30px auto;
+      max-width: 95%;
+      height: auto;
+      border-radius: 15px;
+      border: 5px solid white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    /* Firma */
+    .signature {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--signature-color);
+      margin-top: 30px;
+      text-align: right;
+    }
+
+    /* Control de Música Flotante */
+    #musicControl {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 100;
+      background: var(--deep-pink);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      box-shadow: 0 4px 15px rgba(244, 143, 177, 0.5);
+      cursor: pointer;
+      font-size: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .btn-reload {
+      margin-top: 30px;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 25px;
+      background: var(--deep-pink);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music1.m4a" type="audio/mpeg">
+</audio>
+
+<button id="musicControl" onclick="toggleMusic()">🌸</button>
+
+<div id="passwordScreen" class="screen active">
+  <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.2rem; color: var(--signature-color);">Hola, Dayana...</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" style="background: var(--deep-pink); color: white;" onclick="checkPassword()">✔</button>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <button class="key" onclick="deleteLast()">⌫</button>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>🌸 8 de marzo de 2026</h3>
+    <h4>Mi Querida Dayana</h4>
+    <div class="letter-body">
+      <p>Hoy, en el Día de la Mujer, quería aprovechar para recordarte que eres una de las personas más auténticas, valientes y leales que conozco. Me inspira tu forma de ser y como hace para sentirme en paz y tranquilo al momento de hablar contigo. Sin sentirme juzgado y haciéndome sentir siempre escuchado.</p>
+      
+      <p>Recuerdo cuando no sabía cómo empezar a estudiar algo y tú me ayudaste en eso, aunque no seas la más estudiosa que conozco, estuviste para mi y eso lo valoro bastante. Son exactamente esas cosas pequeñas o grandes que muestran lo increíble que eres como persona. Estoy orgulloso de llamarte mi amiga, no, estoy orgulloso de llamarte mi MEJOR AMIGA y de poder apoyarte en lo que venga.</p>
+      
+      <p>Espero que este Día de la Mujer lleno de cariño y momentos en los que te sientas tan fuerte y capaz como realmente eres.</p>
+      
+      <p>Recuerda que no hace falta una fecha para que recuerdes lo muy importante que eres para mí y espero que te acuerdes de mi cuando puedas florecer como una maravillosa flor de cerezo. Cuenta conmigo siempre, para celebrar tus triunfos y para lo que necesites.</p>
+
+      <img src="imagen1.jpg" alt="Recuerdo especial" class="letter-image">
+    </div>
+    
+    <div class="signature">
+      Con mucho aprecio, tu mejor amigo:<br>
+      Antony Trejo 🌸
+    </div>
+    
+    <center><button class="btn-reload" onclick="location.reload()">Cerrar carta</button></center>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '2026';
+  let input = '';
+  let musicStarted = false;
+  const audio = document.getElementById('bgMusic');
+  const musicBtn = document.getElementById('musicControl');
+
+  // Crear lluvia de pétalos
+  function createPetals() {
+    for (let i = 0; i < 30; i++) {
+      let petal = document.createElement('div');
+      petal.className = 'petal';
+      petal.style.left = Math.random() * 100 + 'vw';
+      petal.style.width = Math.random() * 15 + 10 + 'px';
+      petal.style.height = petal.style.width;
+      petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+      petal.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(petal);
+    }
+  }
+  createPetals();
+
+  function enterDigit(digit) {
+    // Iniciar música al primer toque del teclado
+    if (!musicStarted) {
+      audio.play().catch(e => console.log("Audio activado"));
+      musicStarted = true;
+    }
+    if (input.length < 4) {
+      input += digit;
+      updateDisplay();
+    }
+  }
+
+  function toggleMusic() {
+    if (audio.paused) {
+      audio.play();
+      musicBtn.textContent = '🌸';
+    } else {
+      audio.pause();
+      musicBtn.textContent = '💤';
+    }
+  }
+
+  function deleteLast() {
+    input = input.slice(0, -1);
+    updateDisplay();
+  }
+
+  function updateDisplay() {
+    document.getElementById('inputDisplay').textContent = input.padEnd(4, '•');
+  }
+
+  function checkPassword() {
+    if (input === correctPassword) {
+      audio.play(); // Asegurar que suene al entrar
+      document.getElementById('passwordScreen').classList.remove('active');
+      document.getElementById('notepadScreen').classList.add('active');
+    } else {
+      alert('Contraseña incorrecta');
+      input = '';
+      updateDisplay();
+    }
+  }
+</script>
+</body>
+</html>
